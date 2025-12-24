@@ -1,0 +1,9 @@
+∑ = {C,A,G,T}, L = { w : CAG^jT^k, j % 2 = k % 2 = 1, j = k^1/2 }
+
+j & k odd, j = sqrt(k)
+
+We can define our string S as CAG^(2N-1)T^[(2N-1)^2]. This ensures S is at least N symbols long, that G and T are both repeated an odd number of times, and that T's repetition operator is the square of G's repetition operator. 
+All possible substrings within the first N symbols of S would be [C, A, CA, AG, CAG, CAGG, ... G, GG, ... G^(N-2)] which can be conveniently grouped into "containing the initial C and/or A" and "one or more Gs". 
+For the substrings containing the initial C and/or A, we can simply pump out, removing both or either and breaking the pattern which requires the string to start with CA.
+For the substrings consisting of one or more Gs, we can also pump out. This creates a new string CAG^(2N-1-#Gs)T^[(2N-1)^2]. In order to satisfy the language, 2N-1-#Gs must still be the square root of (2N-1)^2 which is obviously equal to 2N-1. 2N-1-#Gs, where the # of Gs is at least 1, is trivially < 2N-1 by the number of Gs we pump out, so pumping out any number of Gs also breaks the patten.
+This shows that ALL substrings within the first N symbols of S can be pumped in some way to generate an S' not in L, which contradicts the RL pumping lemma and proves L is not a regular language.
